@@ -12,7 +12,7 @@ COPY --parents ./compose ./regsync ./main.go ./
 
 RUN CGO_ENABLED=0 go build -o /go/bin/composesync -trimpath -ldflags="-s -w" .
 
-FROM ghcr.io/regclient/regsync:alpine@sha256:54f59b04543817ffdcb67e6628396f05a83a0781a72f2e4c106d04886f59e1d1
+FROM ghcr.io/regclient/regsync:alpine@sha256:11a7ecbfb5bcd2f2b5d88f1bc6c22691b7580dfaf60ac62f0837412f918a7a1f
 
 COPY --from=build /go/bin/composesync /usr/local/bin/
 
